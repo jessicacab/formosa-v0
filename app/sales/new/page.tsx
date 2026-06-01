@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { AlertTriangle, Info, Check, ChevronRight, Search } from "lucide-react"
@@ -39,7 +39,7 @@ import {
 } from "@/lib/mock-data"
 import { toast } from "sonner"
 
-export default function NewSalePage() {
+function NewSalePageContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   
@@ -707,5 +707,13 @@ export default function NewSalePage() {
         </AlertDialogContent>
       </AlertDialog>
     </div>
+  )
+}
+
+export default function NewSalePage() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center min-h-screen">Loading...</div>}>
+      <NewSalePageContent />
+    </Suspense>
   )
 }
